@@ -1,0 +1,164 @@
+
+
+/*+++++++++ debut all page +++++++++*/
+.clickable{
+    cursor: pointer;
+}
+
+.margetop60{
+    margin-top: 60px;
+}
+
+body {
+    background-color: rgb(240, 238, 238);
+    font-size: 16px;
+}
+h1{
+    font-size: 40px;
+    color: #2980b9;
+}
+
+/*+++++++++ fin all page +++++++++*/
+
+
+
+/* +++++++++ debut login page ++++++++*/
+
+.login {
+    width: 300px;
+    margin: 100px auto;
+}
+
+.login h4 {
+    color: #888;
+}
+
+.login input {
+    margin-bottom: 10px;
+}
+
+/* +++++++++ debut login page ++++++++*/
+
+
+
+/*  +++++++ debut edit pwd ++++++   */
+
+.editpwd-page h1,h2{
+    color: #2e6da4;
+}
+
+.editpwd-page h1{
+    font-size: 45px;
+}
+
+
+.editpwd-page h2{
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.editpwd-page form{
+    width: 400px;
+    margin: auto;
+}
+
+.editpwd-page input{
+    margin-bottom: 20px;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.show-old-pwd,.show-new-pwd {
+    position: absolute;
+    top: 0px;
+    right: -35px;
+}
+
+
+/*  +++++++ fin edit pwd ++++++   */
+
+
+
+/*+++++++++  Debut nouvel utilisateur ***********/
+
+.user-page form{
+    width: 400px;
+}
+
+
+/*+++++++++  fin nouvel utilisateur ***********/
+
+
+body {
+    background: linear-gradient(to right, #ffffff, #f8f8f8);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+}
+
+.login-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: center;
+}
+
+.logo-container img {
+    max-width: 100px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: #ff6600;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.btn-orange {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+}
+
+.btn-orange:hover {
+    background-color: #e65c00;
+}
+
+.extra-links {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.extra-links a {
+    color: #ff6600;
+    text-decoration: none;
+}
+
+.extra-links a:hover {
+    text-decoration: underline;
+}
+
+.titre-orange-oncf {
+  color: #FF6600;       /* orange ONCF */
+  font-size: 24px;      /* taille plus grande */
+  font-weight: bold;    /* gras */
+  margin-bottom: 15px;  /* espace dessous */
+  text-align: center;   /* centré */
+  font-family: Arial, sans-serif; /* police sympa */
+}
