@@ -1,0 +1,15 @@
+@startuml
+title Diagramme d'activité : réservation d'une salle
+start
+:Se connecter;
+:Rechercher une salle;
+:Choisir « Réserver »;
+repeat
+  :Saisir la date, les heures,\nl'objectif et les participants;
+  :Vérifier les données;
+backward :Afficher l'erreur;
+repeat while (Données valides et créneau libre ?) is (non) not (oui)
+:Enregistrer la réunion;
+:Afficher la liste des réunions;
+stop
+@enduml

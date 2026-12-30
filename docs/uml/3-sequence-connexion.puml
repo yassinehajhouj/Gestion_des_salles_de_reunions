@@ -1,0 +1,24 @@
+@startuml
+title Diagramme de séquence : connexion
+actor Visiteur
+participant "Front-end\nReact" as F
+participant "API REST\nDjango" as A
+database "PostgreSQL" as B
+
+Visiteur -> F : saisit login et mot de passe
+F -> A : POST /api/auth/connexion/
+A -> B : rechercher l'utilisateur
+B --> A : utilisateur ou rien
+alt identifiants incorrects
+  A --> F : 400 « Identifiants incorrects »
+  F --> Visiteur : message d'erreur
+else compte désactivé
+  A --> F : 400 « Votre compte est désactivé »
+  F --> Visiteur : message d'erreur
+else connexion acceptée
+  A -> B : créer ou prolonger le jeton
+  A --> F : 200 {jeton, utilisateur}
+  F -> F : conserver le jeton
+  F --> Visiteur : liste des salles
+end
+@enduml

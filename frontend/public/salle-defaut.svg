@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="180" fill="#f1efec"/>
+  <g fill="#c9c3bb">
+    <rect x="120" y="85" width="160" height="16" rx="8"/>
+    <rect x="192" y="101" width="16" height="34"/>
+    <rect x="165" y="133" width="70" height="8" rx="4"/>
+    <circle cx="145" cy="62" r="13"/><circle cx="200" cy="62" r="13"/><circle cx="255" cy="62" r="13"/>
+  </g>
+</svg>

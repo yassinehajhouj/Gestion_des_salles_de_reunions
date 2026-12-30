@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+title Diagramme de déploiement (développement)
+left to right direction
+
+node "Poste client" {
+  component "Navigateur\napplication React" as N
+}
+node "Serveur" {
+  component "Vite (port 3000)\nfichiers React et relais" as V
+  component "Django REST Framework\n(port 8000)" as D
+  folder "media/\nphotos des salles" as M
+  database "PostgreSQL\n(port 5432)" as P
+}
+N --> V : HTTP
+V --> D : /api, /media
+D --> P : SQL (psycopg)
+D --> M : fichiers
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+title Diagramme de séquence : réservation d'une salle
+actor Utilisateur
+participant "Front-end\nReact" as F
+participant "API REST\nDjango" as A
+database "PostgreSQL" as B
+
+Utilisateur -> F : choisit une salle, un créneau\net des participants
+F -> F : vérifier les horaires et les participants
+F -> A : POST /api/reunions/ (jeton)
+A -> B : vérifier le jeton
+A -> A : valider les données
+alt données invalides
+  A --> F : 400 (détail des erreurs)
+  F --> Utilisateur : message d'erreur
+else données valides
+  A -> B : verrouiller la salle (SELECT … FOR UPDATE)
+  A -> B : rechercher une réunion sur le même créneau
+  B --> A : résultat
+  alt créneau occupé
+    A -> B : annuler la transaction
+    A --> F : 400 « La salle est déjà réservée »
+    F --> Utilisateur : message d'erreur
+  else créneau libre
+    A -> B : enregistrer la réunion et ses participants
+    A -> B : valider la transaction
+    A --> F : 201 (réunion créée)
+    F --> Utilisateur : liste des réunions
+  end
+end
+@enduml

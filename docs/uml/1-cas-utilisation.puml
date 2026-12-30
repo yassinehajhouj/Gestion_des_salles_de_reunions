@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor Visiteur
+actor Utilisateur
+actor Administrateur
+
+package " " {
+  usecase "Créer un compte" as UC1
+  usecase "Se connecter" as UC2
+  usecase "Réinitialiser son\nmot de passe oublié" as UC3
+  usecase "Consulter et rechercher\nles salles" as UC4
+  usecase "Réserver une salle" as UC5
+  usecase "Modifier sa réunion à venir" as UC8
+  usecase "Vérifier la disponibilité" as UC6
+  usecase "Supprimer sa réunion à venir" as UC15
+  usecase "Consulter et filtrer\nles réunions" as UC7
+  usecase "Consulter les utilisateurs" as UC9
+  usecase "Gérer son compte" as UC10
+  usecase "Gérer les salles" as UC11
+  usecase "Modifier un utilisateur" as UC12
+  usecase "Activer ou désactiver\nun compte" as UC13
+  usecase "Modifier ou supprimer\ntoute réunion à venir" as UC14
+}
+
+Visiteur --> UC1
+Visiteur --> UC2
+Visiteur --> UC3
+Utilisateur --> UC4
+Utilisateur --> UC5
+Utilisateur --> UC8
+Utilisateur --> UC15
+Utilisateur --> UC7
+Utilisateur --> UC9
+Utilisateur --> UC10
+Administrateur --|> Utilisateur
+Administrateur --> UC11
+Administrateur --> UC12
+Administrateur --> UC13
+Administrateur --> UC14
+UC5 ..> UC6 : <<include>>
+UC8 ..> UC6 : <<include>>
+@enduml

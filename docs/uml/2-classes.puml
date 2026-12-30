@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+title Diagramme de classes
+hide circle
+skinparam classAttributeIconSize 0
+
+enum Role {
+  USER
+  ADMIN
+}
+
+class Utilisateur {
+  +id : int
+  +login : string {unique}
+  +email : string {unique}
+  -password : string {haché}
+  +role : Role
+  +etat : bool
+  +est_admin() : bool
+}
+
+class Salle {
+  +id : int
+  +nom : string
+  +capacite : int {> 0}
+  +position : string
+  +photo : image [0..1]
+}
+
+class Reunion {
+  +id : int
+  +date : date
+  +heure_debut : time
+  +heure_fin : time
+  +objectif : string
+  +est_passee() : bool
+  +en_conflit() : bool
+}
+
+note bottom of Reunion
+  heure_debut < heure_fin
+end note
+
+class Jeton {
+  +cle : string
+  +created : datetime
+}
+
+Utilisateur ..> Role
+Utilisateur "1" -- "0..1" Jeton : possède >
+Utilisateur "1" -- "0..*" Reunion : organise >
+Utilisateur "1..*" -- "0..*" Reunion : participe à >
+Salle "1" -- "0..*" Reunion : accueille >
+@enduml
