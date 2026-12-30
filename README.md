@@ -15,7 +15,6 @@ Application web Full Stack de réservation de salles de réunion, réalisée dan
 7. [Installation](#7-installation)
 8. [Tests](#8-tests)
 9. [Structure du dépôt](#9-structure-du-dépôt)
-10. [Limites et perspectives](#10-limites-et-perspectives)
 
 ## 1. Présentation du projet
 
@@ -236,10 +235,3 @@ docs/
   uml/                 Diagrammes et sources PlantUML
   captures/            Captures d'écran
 ```
-
-## 10. Limites et perspectives
-
-- La capacité de la salle est affichée, mais elle n'est pas comparée au nombre de participants.
-- Les participants ne reçoivent pas d'invitation par email.
-- Un affichage en calendrier faciliterait la recherche d'un créneau libre.
-- La configuration fournie est destinée au développement. Une mise en production demanderait un serveur web, HTTPS et un serveur d'emails.
